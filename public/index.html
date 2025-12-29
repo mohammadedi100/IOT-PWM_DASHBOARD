@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Dashboard IoT: Kontrol LED & Visualisasi PWM</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+body { font-family: system-ui, Arial; display:flex; flex-direction: column; align-items:center; min-height:100vh; margin:0; padding: 20px; background:#f5f7fb; }
+.card { background:white; padding:24px; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.08); width:360px; text-align:center; margin-bottom: 20px; }
+h1, h2 { margin:0 0 12px 0; font-size:20px; }
+.status { margin:12px 0; font-weight:600; }
+.led { display:flex; justify-content:space-between; margin-bottom:12px; align-items:center; }
+button { padding:10px 14px; border: none; border-radius:8px; cursor:pointer; font-weight:600; }
+.on { background:#28a745; color:#fff; }
+.off { background:#dc3545; color:#fff; }
+.small { font-size:13px; color:#666; }
+.chart-container { width: 800px; max-width: 95%; background:white; padding:24px; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.08); }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Dashboard Kontrol LED</h1>
+    <div id="last" class="small">Menghubungkan...</div>
+    
+    <div class="led">
+        <div>
+            <div>LED 1</div>
+            <div id="led1State" class="status">—</div>
+        </div>
+        <div>
+            <button id="led1On" class="on">ON</button>
+            <button id="led1Off" class="off">OFF</button>
+        </div>
+    </div>
+    
+    <div class="led">
+        <div>
+            <div>LED 2</div>
+            <div id="led2State" class="status">—</div>
+        </div>
+        <div>
+            <button id="led2On" class="on">ON</button>
+            <button id="led2Off" class="off">OFF</button>
+        </div>
+    </div>
+</div>
+
+<div class="chart-container">
+    <h2>Data Sensor Historis (Nilai PWM)</h2>
+    <div style="margin-top:20px;">
+        <canvas id="sensorChart"></canvas>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
